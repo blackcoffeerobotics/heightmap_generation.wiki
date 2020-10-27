@@ -35,12 +35,12 @@ The `$WORKSPACE/config/heightmaps/heightmap.png` is utilized for heightmap gener
 
     rosrun heightmap_generation world_create.py <world_name> <invert>(optional)
 
-First argument is the name of the resulting world file, second argument is optional and inverts the greyscale image with binary thresholding - to be used for inverting white/grey regions to black/white. Example command is, 
+First argument is the name of the resulting world file, second argument is optional and inverts the greyscale image with binary thresholding - to be used for inverting white/grey regions to black/white. Example command is: 
 
 `rosrun heightmap_generation world_create.py test.world` to use heightmap.png file without color inversion, or  
-`rosrun heightmap_generation world_create.py test.world invert` to invert the color schema. Note that heightmap.png is overwritten as a result of this command, so keep a backup if needed.
+`rosrun heightmap_generation world_create.py test.world invert` to invert the color schema. Note that heightmap.png is overwritten as a result of this command, so keep a backup if needed. To change DEM parameters, refer to `$WORKSPACE/config/heightmaps/config.yaml`
 
-Finally, launch the world using, 
+Finally, launch the world using: 
 
 `roslaunch heightmap_generation sim.launch world:=test.world`
 
