@@ -28,3 +28,20 @@ The repository as a whole is a ROS package, and hence needs to built in a ROS wo
 * The script launches an empty world with a Sun, clouds and a ground plane situated at the origin:
 
 <img src="https://user-images.githubusercontent.com/45683974/97198078-6cc09c80-17d4-11eb-82f9-4f838a0eabbc.gif" width="900" height="500">
+
+* Adding a heightmap
+
+The `$WORKSPACE/config/heightmaps/heightmap.png` is utilized for heightmap generation, this needs to be a greyscale image. To generate a heightmap compatible image, following command is used: 
+
+    rosrun heightmap_generation world_create.py <world_name> <invert>(optional)
+
+First argument is the name of the resulting world file, second argument is optional and inverts the greyscale image with binary thresholding - to be used for inverting white/grey regions to black/white. Example command is, 
+
+`rosrun heightmap_generation world_create.py test.world` to use heightmap.png file without color inversion, or  
+`rosrun heightmap_generation world_create.py test.world invert` to invert the color schema. Note that heightmap.png is overwritten as a result of this command, so keep a backup if needed.
+
+Finally, launch the world using, 
+
+`roslaunch heightmap_generation sim.launch world:=test.world`
+
+Refer to the [link](http://gazebosim.org/tutorials/?tut=dem) here for more information on DEMs.
