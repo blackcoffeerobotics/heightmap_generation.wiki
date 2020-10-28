@@ -41,7 +41,7 @@ First argument is the name of the resulting world file, the second argument is o
 `rosrun heightmap_generation world_create.py test.world` to use heightmap.png file without color inversion, or  
 `rosrun heightmap_generation world_create.py test.world invert` to invert the colour schema. 
 
-Note that heightmap.png is overwritten as a result of this command, so keep a backup if needed. To change DEM parameters, refer to `$WORKSPACE/config/heightmaps/config.yaml`
+To change DEM parameters, refer to `$WORKSPACE/config/heightmaps/config.yaml`
 
 Finally, launch the world using: 
 
