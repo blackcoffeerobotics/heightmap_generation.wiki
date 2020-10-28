@@ -29,16 +29,19 @@ The repository as a whole is a ROS package, and hence needs to built in a ROS wo
 
 <img src="https://user-images.githubusercontent.com/45683974/97198078-6cc09c80-17d4-11eb-82f9-4f838a0eabbc.gif" width="900" height="500">
 
-* Adding a heightmap
+
+## Adding a heightmap
 
 The `$WORKSPACE/config/heightmaps/heightmap.png` is utilized for heightmap generation, this needs to be a greyscale image. To generate a heightmap compatible image, following command is used: 
 
     rosrun heightmap_generation world_create.py <world_name> <invert>(optional)
 
-First argument is the name of the resulting world file, second argument is optional and inverts the greyscale image with binary thresholding - to be used for inverting white/grey regions to black/white. Example command is: 
+First argument is the name of the resulting world file, the second argument is optional and inverts the greyscale image with binary thresholding - to be used for inverting white/grey regions to black/white. An example command is: 
 
 `rosrun heightmap_generation world_create.py test.world` to use heightmap.png file without color inversion, or  
-`rosrun heightmap_generation world_create.py test.world invert` to invert the color schema. Note that heightmap.png is overwritten as a result of this command, so keep a backup if needed. To change DEM parameters, refer to `$WORKSPACE/config/heightmaps/config.yaml`
+`rosrun heightmap_generation world_create.py test.world invert` to invert the colour schema. 
+
+Note that heightmap.png is overwritten as a result of this command, so keep a backup if needed. To change DEM parameters, refer to `$WORKSPACE/config/heightmaps/config.yaml`
 
 Finally, launch the world using: 
 
